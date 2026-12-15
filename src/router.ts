@@ -6,6 +6,8 @@
 // parts of the document that differ. Without JavaScript the same links still
 // work as ordinary navigation.
 
+import { StorageKey } from './site.js'
+
 interface Snapshot {
     title: string
     lang: string
@@ -15,9 +17,6 @@ interface Snapshot {
 }
 
 const cache = new Map<string, Snapshot>()
-
-// Same key as LANG_CHOICE_KEY in src/site.ts; the English top page reads it.
-const LANG_CHOICE_KEY = 'preferred-language'
 
 const pick = (root: Document | ParentNode, selector: string): Element | null =>
     root.querySelector(selector)
@@ -90,7 +89,7 @@ const rememberLanguage = (a: HTMLAnchorElement): void => {
     const lang = a.getAttribute('hreflang')
     if (!lang) return
     try {
-        localStorage.setItem(LANG_CHOICE_KEY, lang)
+        localStorage.setItem(StorageKey.PreferredLanguage, lang)
     } catch {
         // Storage is unavailable (blocked, or a private window): the choice
         // simply is not kept.

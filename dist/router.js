@@ -1,4 +1,3 @@
-"use strict";
 // Instant navigation between the pre-rendered pages.
 //
 // The pages are already complete HTML, so the first paint needs no JavaScript
@@ -7,8 +6,6 @@
 // parts of the document that differ. Without JavaScript the same links still
 // work as ordinary navigation.
 const cache = new Map();
-// Same key as LANG_CHOICE_KEY in src/site.ts; the English top page reads it.
-const LANG_CHOICE_KEY = 'preferred-language';
 const pick = (root, selector) => root.querySelector(selector);
 const snapshot = (doc) => {
     const nav = pick(doc, '#lang');
@@ -81,7 +78,7 @@ const rememberLanguage = (a) => {
     if (!lang)
         return;
     try {
-        localStorage.setItem(LANG_CHOICE_KEY, lang);
+        localStorage.setItem("preferred-language" /* StorageKey.PreferredLanguage */, lang);
     }
     catch {
         // Storage is unavailable (blocked, or a private window): the choice
@@ -138,3 +135,4 @@ if (idle)
     idle(() => void warm());
 else
     setTimeout(() => void warm(), 200);
+export {};

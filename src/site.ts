@@ -1,4 +1,4 @@
-// Shared description of the site's structure, used by the page generator.
+// Shared description of the site's structure.
 
 export type Lang = 'en' | 'ja'
 export type PageKey = 'top' | 'research' | 'cv' | 'publication' | 'presentation' | 'works'
@@ -20,9 +20,11 @@ export const SITE_NAME = "Kohei Ishii's Website"
 export const FONT = '/fonts/NotoSansJP-Thin-subset.woff2'
 export const ROUTER = '/dist/router.js'
 
-// localStorage key for the language a visitor picked on the language switch.
-// src/router.ts writes it (under the same name) and the English top page reads it.
-export const LANG_CHOICE_KEY = 'preferred-language'
+// Inline the same localStorage key in the router and the top-page redirect
+// without making the browser fetch the page generator's configuration.
+export const enum StorageKey {
+    PreferredLanguage = 'preferred-language',
+}
 
 export const PAGES: Page[] = [
     { key: 'top', slug: '', nav: { en: 'Top', ja: 'トップ' } },

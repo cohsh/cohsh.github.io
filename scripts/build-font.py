@@ -6,13 +6,11 @@ display is known ahead of time. That makes it possible to ship a single small
 woff2 instead of the 124 unicode-range subsets Google Fonts would serve.
 
 Usage:  npm run font        (or: python3 scripts/build-font.py)
-Requires: pip install fonttools brotli
+Requires Node.js and the Python packages fonttools and brotli.
 """
 
-import glob
-import json
 import os
-import re
+import subprocess
 import sys
 import urllib.request
 
@@ -29,32 +27,11 @@ OUT_OFL = os.path.join(ROOT, 'fonts', 'OFL.txt')
 # instance is enough. Keeping the variable wght axis would triple the file size.
 WEIGHT = 100
 
-# The built pages are the authoritative list of what the site can display,
-# so read those rather than the data files. Run `npm run build` first.
-def generated_pages():
-    pages = []
-    for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames
-                       if d not in ('node_modules', '.git', '.font-src', 'scripts', 'data', 'css')]
-        if 'index.html' in filenames:
-            pages.append(os.path.join(dirpath, 'index.html'))
-    return sorted(pages)
-
-
-# Characters that appear in the site's own content.
+# Use the same generated pages and text extraction as the build check.
 def content_chars():
-    pages = generated_pages()
-    if not pages:
-        sys.exit('no generated pages found — run `npm run build` first')
-
-    chars = set()
-    for path in pages:
-        with open(path, encoding='utf-8') as f:
-            # Drop tags (and with them <style>/<meta> attributes) to keep only
-            # the text that is actually painted.
-            text = re.sub(r'<(script|style)[^>]*>.*?</\1>', '', f.read(), flags=re.S | re.I)
-            chars |= set(re.sub(r'<[^>]*>', '', text))
-    return {c for c in chars if c.isprintable() and not c.isspace()}
+    return set(subprocess.check_output(
+        ['node', 'scripts/check-font-coverage.mjs', '--print-chars'],
+        cwd=ROOT, encoding='utf-8'))
 
 
 # Headroom so that adding ordinary kana text later does not need a rebuild.

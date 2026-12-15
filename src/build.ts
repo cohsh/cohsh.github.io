@@ -12,7 +12,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import {
-    FONT, LANG_CHOICE_KEY, LANGS, OTHER, PAGES, ROUTER, SITE, SITE_NAME, url,
+    FONT, LANGS, OTHER, PAGES, ROUTER, SITE, SITE_NAME, StorageKey, url,
     type Lang, type Page,
 } from './site.js'
 import {
@@ -92,7 +92,7 @@ const languageRedirect = (): string => {
     var from = document.referrer ? new URL(document.referrer) : null
     if (from && from.origin === location.origin && ${JSON.stringify(pages)}.indexOf(from.pathname) >= 0) return
     var choice = null
-    try { choice = localStorage.getItem(${JSON.stringify(LANG_CHOICE_KEY)}) } catch (e) {}
+    try { choice = localStorage.getItem(${JSON.stringify(StorageKey.PreferredLanguage)}) } catch (e) {}
     var lang = choice || (navigator.languages && navigator.languages[0]) || navigator.language || ''
     if (!/^ja(-|$)/i.test(lang)) return
     document.documentElement.style.visibility = 'hidden'
@@ -166,14 +166,14 @@ let written = 0
 let bytes = 0
 for (const lang of LANGS) {
     for (const page of PAGES) {
-        const parts = [lang === 'en' ? '' : 'ja', page.slug].filter(Boolean)
-        const file = join(root, ...parts, 'index.html')
+        const path = url(lang, page.slug)
+        const file = join(root, path, 'index.html')
         mkdirSync(dirname(file), { recursive: true })
         const html = buildPage(lang, page)
         writeFileSync(file, html)
         written += 1
         bytes += Buffer.byteLength(html)
-        console.log(`  ${url(lang, page.slug).padEnd(18)} ${String(Buffer.byteLength(html)).padStart(6)} bytes`)
+        console.log(`  ${path.padEnd(18)} ${String(Buffer.byteLength(html)).padStart(6)} bytes`)
     }
 }
 

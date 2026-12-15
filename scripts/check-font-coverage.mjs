@@ -2,9 +2,8 @@
 // fonts/NotoSansJP-Thin-subset.woff2 does not cover. Those characters would
 // silently fall back to a system font.  Run `npm run font` to regenerate.
 //
-// This mirrors content_chars() in scripts/build-font.py, and compares against
-// fonts/subset-charset.txt rather than parsing the woff2, so that an ordinary
-// build needs no Python.
+// scripts/build-font.py uses --print-chars to build the subset from the same
+// text. An ordinary build checks fonts/subset-charset.txt without Python.
 
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -39,13 +38,15 @@ for (const path of pages) {
     }
 }
 
-const covered = new Set(readFileSync(join(root, 'fonts', 'subset-charset.txt'), 'utf8'))
-const missing = [...used].filter((c) => !covered.has(c)).sort()
-
-if (missing.length > 0) {
-    console.error(`\nfont subset is missing ${missing.length} character(s): ${missing.join('')}`)
-    console.error('run `npm run font` to regenerate fonts/NotoSansJP-Thin-subset.woff2\n')
-    process.exit(1)
+if (process.argv.includes('--print-chars')) {
+    process.stdout.write([...used].join(''))
+} else {
+    const covered = new Set(readFileSync(join(root, 'fonts', 'subset-charset.txt'), 'utf8'))
+    const missing = [...used].filter((c) => !covered.has(c)).sort()
+    if (missing.length > 0) {
+        console.error(`\nfont subset is missing ${missing.length} character(s): ${missing.join('')}`)
+        console.error('run `npm run font` to regenerate fonts/NotoSansJP-Thin-subset.woff2\n')
+        process.exit(1)
+    }
+    console.log(`font subset covers all ${used.size} characters across ${pages.length} pages`)
 }
-
-console.log(`font subset covers all ${used.size} characters across ${pages.length} pages`)
