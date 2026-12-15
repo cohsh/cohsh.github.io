@@ -27,6 +27,7 @@
       {
         "title": "Organizing",
         "items": [
+          { "period": "February 4-6, 2027", "description": "Organizer, \"<a href=\"https://nml.issp.u-tokyo.ac.jp/event/1688\">MateriAI 2026: Hackathon on using AI agents in condensed matter physics and materials science</a>\"" },
           { "period": "February 2-4, 2026", "description": "Organizer, \"MateriAI 2025: Utilization of AI technology in the field of computational materials science\"" }
         ]
       }
@@ -60,6 +61,7 @@
       {
         "title": "運営",
         "items": [
+          { "period": "2027年2月4日-6日", "description": "「<a href=\"https://nml.issp.u-tokyo.ac.jp/event/1688\">MateriAI 2026 ― AIエージェントを活用した物性・材料研究ハッカソン ―</a>」世話人" },
           { "period": "2026年2月2日-4日", "description": "「MateriAI 2025 〜 計算物質科学分野におけるAI技術の活用」世話人" }
         ]
       }
