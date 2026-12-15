@@ -30,7 +30,7 @@
       "title": { "en": "Preprint", "ja": "プレプリント" },
       "items": [
         {
-          "authors": "<u>K. Ishii</u>, H. Akai, T. Fukushima, H. Shinya, and K. Inui",
+          "authors": "<u>K. Ishii</u>, H. Akai, T. Fukushima, H. Shinya, H. Hosoi, N. Sakuma, and K. Inui",
           "title": "A Differentiable DFT-Based Framework for Inverse Materials Design",
           "links": [
             { "label": "arXiv", "url": "https://arxiv.org/abs/2606.25502" }
