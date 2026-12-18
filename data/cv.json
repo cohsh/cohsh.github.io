@@ -11,9 +11,9 @@
       {
         "title": "Education",
         "items": [
-          { "period": "April 2020 - March 2025", "description": "Ph.D. in Physics, Graduate School of Science, The University of Tokyo<br>Supervisor: Professor Osamu Sugino" },
-          { "period": "April 2017 - March 2020", "description": "M.Sc. in Physics, Graduate School of Science, The University of Tokyo<br>Supervisor: Professor Osamu Sugino" },
-          { "period": "April 2015 - March 2017", "description": "B.Sc. in Physics, Faculty of Science, The University of Tokyo" },
+          { "period": "April 2020 - March 2025", "description": "Ph.D. in Physics, Department of Physics, Graduate School of Science, The University of Tokyo<br>Supervisor: Professor Osamu Sugino" },
+          { "period": "April 2017 - March 2020", "description": "M.Sc. in Physics, Department of Physics, Graduate School of Science, The University of Tokyo<br>Supervisor: Professor Osamu Sugino" },
+          { "period": "April 2015 - March 2017", "description": "B.Sc. in Physics, Department of Physics, Faculty of Science, The University of Tokyo" },
           { "period": "April 2013 - March 2015", "description": "College of Arts and Sciences, The University of Tokyo" },
           { "period": "April 2009 - March 2012", "description": "Science and Mathematics Department, Saitama Prefectural Omiya High School" }
         ]
