@@ -5,15 +5,15 @@
       {
         "title": "Employment",
         "items": [
-          { "period": "April 2025 - Present", "description": "Project Researcher,<br>Division of Data-Integrated Materials Science, Social Cooperation Research Departments, The Institute for Solid State Physics, The University of Tokyo" }
+          { "period": "April 2025 - Present", "description": "Project Researcher,<br>Division of Data-Integrated Materials Science, Social Cooperation Research Departments, The Institute for Solid State Physics, The University of Tokyo<br>Host Researcher: Project Associate Professor Koji Inui" }
         ]
       },
       {
         "title": "Education",
         "items": [
-          { "period": "April 2020 - March 2025", "description": "Ph.D. Course, Department of Physics, Graduate School of Science, The University of Tokyo" },
-          { "period": "April 2017 - March 2020", "description": "Master Course, Department of Physics, Graduate School of Science, The University of Tokyo" },
-          { "period": "April 2015 - March 2017", "description": "Department of Physics, Faculty of Science, The University of Tokyo" },
+          { "period": "April 2020 - March 2025", "description": "Ph.D. in Physics, Graduate School of Science, The University of Tokyo<br>Supervisor: Professor Osamu Sugino" },
+          { "period": "April 2017 - March 2020", "description": "M.Sc. in Physics, Graduate School of Science, The University of Tokyo<br>Supervisor: Professor Osamu Sugino" },
+          { "period": "April 2015 - March 2017", "description": "B.Sc. in Physics, Faculty of Science, The University of Tokyo" },
           { "period": "April 2013 - March 2015", "description": "College of Arts and Sciences, The University of Tokyo" },
           { "period": "April 2009 - March 2012", "description": "Science and Mathematics Department, Saitama Prefectural Omiya High School" }
         ]
@@ -39,15 +39,15 @@
       {
         "title": "職歴",
         "items": [
-          { "period": "2025年4月 - 現在", "description": "東京大学物性研究所 社会連携研究部門 データ統合型材料物性研究部門<br>特任研究員" }
+          { "period": "2025年4月 - 現在", "description": "東京大学物性研究所 社会連携研究部門 データ統合型材料物性研究部門<br>特任研究員<br>受入研究者：乾幸地　特任准教授" }
         ]
       },
       {
         "title": "学歴",
         "items": [
-          { "period": "2020年4月 - 2025年3月", "description": "東京大学大学院理学系研究科<br>物理学専攻（博士課程）" },
-          { "period": "2017年4月 - 2020年3月", "description": "東京大学大学院理学系研究科<br>物理学専攻（修士課程）" },
-          { "period": "2015年4月 - 2017年3月", "description": "東京大学理学部物理学科" },
+          { "period": "2020年4月 - 2025年3月", "description": "東京大学大学院理学系研究科<br>物理学専攻（博士課程）<br>博士（理学）<br>指導教員：杉野修　教授" },
+          { "period": "2017年4月 - 2020年3月", "description": "東京大学大学院理学系研究科<br>物理学専攻（修士課程）<br>修士（理学）<br>指導教員：杉野修　教授" },
+          { "period": "2015年4月 - 2017年3月", "description": "東京大学理学部物理学科<br>学士（理学）" },
           { "period": "2013年4月 - 2015年3月", "description": "東京大学教養学部（前期課程）理科二類" },
           { "period": "2009年4月 - 2012年3月", "description": "埼玉県立大宮高等学校（理数科）" }
         ]
